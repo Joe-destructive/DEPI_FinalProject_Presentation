@@ -154,6 +154,7 @@ body{background:linear-gradient(180deg,#6EB9EC 0%,#A9D8F4 40%,#CFE9F8 75%,#9ED3F
 .sr{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;margin:9px 0;font-weight:600;font-size:14px}
 .sw{background:#F1F5F9;border-radius:14px}
 .sr .bar{margin:0;transform-origin:left;animation:sx .9s both}
+.sr .cnt{font-style:normal;font:600 11.5px/1.25 sans-serif;color:#7F6F57;text-align:right;white-space:nowrap;margin-left:8px}
 @keyframes sx{from{transform:scaleX(0)}}
 .dn{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center}.dn svg{width:170px;height:170px}
 .dt{font:700 26px Georgia,serif;fill:#0B2545}.ds{font-size:11px;fill:#64748B}
@@ -446,7 +447,9 @@ s={stories:C.sum.stories,cases:tot(1),executed:tot(2),passed:tot(3),failed:tot(4
 t=(s.passed||0)+(s.failed||0)+(s.accepted||0)+(s.blocked||0),rate=t?Math.round(s.passed/t*100):null,L=2*Math.PI*54;let off=0;
 const seg=[[s.passed,'#3F7D6B'],[s.failed,'#A63D36'],[s.accepted,'#D9A441'],[s.blocked,'#A8977A']].map(([v,c])=>{const d=t?v/t*L:0,o=off;off+=d;return `<circle class="seg" cx="70" cy="70" r="54" fill="none" stroke="${c}" stroke-width="18" stroke-dasharray="${d} ${L}" stroke-dashoffset="${-o}" transform="rotate(-90 70 70)"/>`}).join('');
 const mx=Math.max(1,...R.map(x=>(x[3]||0)+(x[4]||0)+(x[5]||0)+(x[6]||0))),mb=Math.max(1,...R.map(x=>x[7]||0));
-const rows=R.map(x=>{const p=x[3]||0,f=x[4]||0,a=x[5]||0,b=x[6]||0;return `<div class=sr><span>${x[0]}</span><div class=sw><div class=bar style="width:${(p+f+b)/mx*100}%"><i style="flex:${p};background:#3F7D6B">${p||''}</i><i style="flex:${f};background:#A63D36">${f||''}</i><i style="flex:${a};background:#D9A441">${a||''}</i><i style="flex:${b};background:#A8977A">${b||''}</i></div></div></div>`}).join('');
+const rows=R.map(x=>{const p=x[3]||0,f=x[4]||0,a=x[5]||0,b=x[6]||0,t=p+f+a+b,narrow=t>0&&t/mx<0.25;
+const cnt=narrow?`<em class=cnt>${p} passed &middot; ${f} failed${a?` &middot; ${a} accepted`:''}${b?` &middot; ${b} blocked`:''}</em>`:'';
+return `<div class=sr><span>${x[0]}</span><div class=sw><div class=bar style="width:${t/mx*100}%"><i style="flex:${p};background:#3F7D6B">${p||''}</i><i style="flex:${f};background:#A63D36">${f||''}</i><i style="flex:${a};background:#D9A441">${a||''}</i><i style="flex:${b};background:#A8977A">${b||''}</i></div></div>${cnt}</div>`}).join('');
 const cols=R.map((x,i)=>`<div class=col><b>${x[7]==null?'-':x[7]}</b><div class=cw><i style="height:${(x[7]||0)/mb*100}%;--h:${i*28+20}"></i></div><span>${x[0]}</span></div>`).join('');
 return `${C.sample?'<p class=smp>Sample numbers: replace them in the CONFIG, then set sample to false.</p>':''}
 <div class=st><div class=card>${nb(s.stories)}User stories</div><div class=card>${nb(s.cases)}Test case rows</div><div class=card>${nb(s.executed)}Executed</div><div class=card>${nb(s.bugs)}Bugs found</div><div class=card><b>${rate==null?'Not filled':rate+'%'}</b>Pass rate</div></div>`+
@@ -473,6 +476,7 @@ r.style.setProperty('--c',cur);
 r.querySelectorAll('.pt').forEach((b,i)=>{b.className='pt'+(i<cur?' done':'')+(i==cur?' on':'')});
 if(cur!=prev){const bo=$('#bo');bo.classList.toggle('rev',cur<prev);bo.classList.add('mv');clearTimeout(window.mvT);window.mvT=setTimeout(()=>bo.classList.remove('mv'),1000)}
 const t=T[cur];$('#pg').innerHTML=`<div class="page${cur<prev?' back':''}">${t?`<div class=hd><h2>${t[0]}</h2><h3>${t[1]}</h3><p class=sub>${t[2]}</p></div>`:''}${PG[cur]()}</div>`;
+$('#pg').querySelectorAll('.bar i').forEach(el=>{if(el.scrollWidth>el.clientWidth+1)el.textContent=''});
 $('#bk').disabled=cur==0;$('#nx').disabled=cur==7;$('#ct').textContent=(cur==0?'Cover':cur==7?'Thank you':`Port ${cur} of 6`)+' · '+TM[cur];scrollTo(0,0);document.body.style.setProperty('--acc',ACC[cur]);document.body.dataset.t=cur;document.body.style.setProperty('--pg',cur);prev=cur;countUp()}
 function go(i){location.hash='p'+i}
 function sync(){const n=parseInt((location.hash||'#p0').slice(2));cur=isNaN(n)?0:Math.max(0,Math.min(7,n));draw()}
