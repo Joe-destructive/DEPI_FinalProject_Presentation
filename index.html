@@ -456,7 +456,7 @@ return `${C.sample?'<p class=smp>Sample numbers: replace them in the CONFIG, the
 <ul class=lg><li><i style="background:#3F7D6B"></i>Passed ${s.passed}</li><li><i style="background:#A63D36"></i>Failed ${s.failed}</li><li><i style="background:#A8977A"></i>Blocked ${s.blocked}</li></ul></div></div>
 <div class=card><h3>Results by area</h3>${rows}</div></div>
 <div class=card><h3>Bugs found by area</h3><div class=cols>${cols}</div></div>`:'<div class=card><p>Charts appear here once the numbers are added to the CONFIG.</p></div>')+
-`<div class=card><h3>All numbers</h3>${tbl(['Area','Test cases','Executed','Passed','Failed','Accepted','Blocked','Bugs'],R.map(x=>x.map(v=>v==null?'-':v)))}</div>`},
+`<div class=card><h3>All numbers</h3>${tbl(['Area','Test cases','Executed','Passed','Failed','Blocked','Bugs'],R.map(x=>x.filter((v,i)=>i!==5).map(v=>v==null?'-':v)))}</div>`},
 ()=>`<div class=ty><svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241E38"/><stop offset=".55" stop-color="#8A4B5A"/><stop offset="1" stop-color="#E69A55"/></linearGradient><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2B45"/><stop offset="1" stop-color="#120D19"/></linearGradient><radialGradient id="sunG"><stop offset="0" stop-color="#FFE0A0"/><stop offset="1" stop-color="#FF9A55"/></radialGradient></defs>
 <rect width="800" height="420" fill="url(#sg)"/><circle cx="560" cy="300" r="130" fill="#FFB36B" opacity=".16"/><circle cx="560" cy="300" r="62" fill="url(#sunG)"/>
 <rect y="300" width="800" height="120" fill="url(#seaG)"/>
