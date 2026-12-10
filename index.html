@@ -441,7 +441,7 @@ ${nodes}</svg></div></div></section>`},
 <div class=two><div class=card><h3>Assumptions</h3><ul class=pl>${C.assumptions.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class=card><h3>Constraints</h3><ul class=pl>${C.constraints.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
 <p class=sub>These conditions are written once and apply to all user stories.</p>`,
 ()=>`<div class=lk>${Object.entries(C.links).map(([k,v])=>v?`<a href="${v}" target="_blank" rel="noopener">${k}</a>`:`<span>${k}: Not available</span>`).join('')}</div><p class=sub style="margin-top:16px">All links are set to "Anyone with the link can view".</p>`,
-()=>{const R=C.results,tot=i=>R.every(x=>x[i]==null)?null:R.reduce((a,x)=>a+(x[i]||0),0),
+()=>{const R=C.results,MAN=R.filter(x=>!/^Automation/.test(x[0])),tot=i=>MAN.every(x=>x[i]==null)?null:MAN.reduce((a,x)=>a+(x[i]||0),0),
 s={stories:C.sum.stories,cases:tot(1),executed:tot(2),passed:tot(3),failed:tot(4),accepted:tot(5),blocked:tot(6),bugs:tot(7)},
 t=(s.passed||0)+(s.failed||0)+(s.accepted||0),rate=t?Math.round(s.passed/t*100):null,L=2*Math.PI*54;let off=0;
 const seg=[[s.passed,'#3F7D6B'],[s.failed,'#A63D36']].map(([v,c])=>{const d=t?v/t*L:0,o=off;off+=d;return `<circle class="seg" cx="70" cy="70" r="54" fill="none" stroke="${c}" stroke-width="18" stroke-dasharray="${d} ${L}" stroke-dashoffset="${-o}" transform="rotate(-90 70 70)"/>`}).join('');
@@ -449,7 +449,7 @@ const mx=Math.max(1,...R.map(x=>(x[3]||0)+(x[4]||0)+(x[5]||0)+(x[6]||0))),mb=Mat
 const rows=R.map(x=>{const p=x[3]||0,f=x[4]||0,a=x[5]||0,b=x[6]||0,t=p+f+a+b,narrow=t>0&&t/mx<0.25;
 const cnt=narrow?`<em class=cnt>${p} passed${f?` &middot; ${f} failed`:''}${b?` &middot; ${b} skipped`:''}${(!f&&x[7])?` &middot; ${x[7]} bugs`:''}</em>`:'';
 return `<div class=sr><span>${x[0]}</span><div class=sw><div class=bar style="width:${t/mx*100}%"><i style="flex:${p};background:#3F7D6B">${p||''}</i><i style="flex:${f};background:#A63D36">${f||''}</i><i style="flex:${a};background:#D9A441">${a||''}</i><i style="flex:${b};background:#A8977A">${b||''}</i></div></div>${cnt}</div>`}).join('');
-const cols=R.map((x,i)=>`<div class=col><b>${x[7]==null?'-':x[7]}</b><div class=cw><i style="height:${(x[7]||0)/mb*100}%;--h:${i*28+20}"></i></div><span>${x[0]}</span></div>`).join('');
+const cols=R.filter(x=>x[7]!=null).map((x,i)=>`<div class=col><b>${x[7]==null?'-':x[7]}</b><div class=cw><i style="height:${(x[7]||0)/mb*100}%;--h:${i*28+20}"></i></div><span>${x[0]}</span></div>`).join('');
 return `${C.sample?'<p class=smp>Sample numbers: replace them in the CONFIG, then set sample to false.</p>':''}
 <div class=st><div class=card>${nb(s.stories)}User stories</div><div class=card>${nb(s.cases)}Test case rows</div><div class=card>${nb(s.executed)}Executed</div><div class=card>${nb(s.bugs)}Bugs found</div><div class=card><b>${rate==null?'Not filled':rate+'%'}</b>Pass rate</div></div>`+
 (t?`<div class=two><div class=card><h3>Overall results</h3><div class=dn><svg viewBox="0 0 140 140" role="img" aria-label="Overall results">${seg}<text x="70" y="68" text-anchor="middle" class="dt">${rate}%</text><text x="70" y="86" text-anchor="middle" class="ds">passed</text></svg>
