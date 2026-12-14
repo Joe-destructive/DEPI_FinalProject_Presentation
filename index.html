@@ -454,14 +454,34 @@ const lv=[["Component testing","One small piece on its own.","Example: the searc
 const nz=v=>v==null?"Not filled":v;
 const nb=v=>`<b${v==null?'':` data-n="${v}"`}>${nz(v)}</b>`;
 const PG=[
-()=>{const all=[C.leader,...C.members];
+()=>{const all=[C.leader,...C.members],
+pts=[[52,380],[150,336],[288,302],[224,238],[96,198],[176,132],[318,88]],
+cr=(a,b,c,d)=>[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6],
+D='M'+pts[0].join(' ')+pts.slice(0,-1).map((p,i)=>{const k=cr(pts[i-1]||p,p,pts[i+1],pts[i+2]||pts[i+1]);return ' C'+k.map(v=>v.toFixed(1)).join(' ')+' '+pts[i+1].join(' ')}).join(''),
+snd=[[40,70,12],[118,60,8],[250,64,21],[350,110,15],[60,170,9],[250,150,17],[350,270,24],[300,350,11],[120,290,19],[40,300,14],[200,390,13],[360,400,10],[160,230,16]],
+nodes=pts.map((p,i)=>{const last=i==6;return `<g class=nd style="animation-delay:${(.9+i*.42).toFixed(2)}s" onclick="go(${i})" onkeydown="if(event.key=='Enter')go(${i})" tabindex=0 role=button aria-label="Go to ${P[i]}">`+
+(last?`<circle class=xp cx="${p[0]}" cy="${p[1]}" r="10" fill="none" stroke="#E0795F" stroke-width="1.5"/><path d="M${p[0]-9} ${p[1]-9}L${p[0]+9} ${p[1]+9}M${p[0]+9} ${p[1]-9}L${p[0]-9} ${p[1]+9}" stroke="#E0795F" stroke-width="2.6" stroke-linecap="round"/>`:
+`<circle class=c cx="${p[0]}" cy="${p[1]}" r="10"/><text class=n x="${p[0]}" y="${p[1]+3.5}">${i==0?'&#9875;':i}</text>`)+
+`<text class=l x="${p[0]}" y="${p[1]+26}">${P[i]}</text></g>`}).join('');
 return `<section class=hero><div class=hl><span class=eyebrow>&#9875; ${C.group} &middot; QA Project</span>
 <h1>Our Testing <em>Voyage</em></h1>
 <p class=lead>From the first click to the final checkout, we chart every route through <b>Practice Software Testing</b> and log every bug we find along the way.</p>
 <div class=cta-row><button class=cta onclick="go(1)">Set sail <span>&rarr;</span></button><button class="cta ghost" onclick="go(6)">Skip to the shore</button></div>
 <div class=crewrow><div class=stack>${all.map(m=>PH[m.p]?`<img src="${PH[m.p]}" alt="${m.n}">`:`<b>${m.n[0]}</b>`).join('')}</div><p><b>Captain ${C.leader.n.split(' ')[0]} and crew</b>Supervised by ${C.supervisor}</p></div>
 <div class=facts><div><b>${C.weeks.length}</b><span>Weeks at sea</span></div><div><b>${C.sum.stories}</b><span>User stories</span></div><div><b>4</b><span>Seas to sail</span></div></div></div>
-<div class=hr><figure class=shot><div class=sb><span class=sdot></span><span class=sdot></span><span class=sdot></span><span class=surl>practicesoftwaretesting.com</span></div><img src="${AS.cover}" alt="The Toolshop demo store we tested, with its product catalogue on screen"><figcaption><b>The shop we tested.</b> Register, sign in, browse, cart, checkout, all of it.</figcaption></figure></div></section>`},
+<div class=hr><div class=chartwrap><svg viewBox="0 0 400 440" role="img" aria-label="Chart of the voyage">
+<defs><mask id="rv"><path class=rvp d="${D}" pathLength="1" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="1" stroke-dashoffset="1"/></mask></defs>
+<rect x="1" y="1" width="398" height="438" rx="18" fill="rgba(22,18,26,.88)" stroke="rgba(217,164,65,.4)"/>
+<rect x="12" y="12" width="376" height="416" rx="10" fill="none" stroke="rgba(217,164,65,.18)"/>
+<g stroke="rgba(232,200,140,.09)" stroke-width="1">${[1,2,3,4,5,6,7,8,9].map(k=>`<path d="M${k*40} 12V428M12 ${k*40}H388"/>`).join('')}</g>
+<g stroke="rgba(217,164,65,.45)" stroke-dasharray="1 7" fill="none"><path d="M20 20H380M20 420H380M20 20V420M380 20V420"/></g>
+<text x="30" y="42" font-family="Georgia,serif" font-weight="700" font-size="10.5" letter-spacing="2.6" fill="#D9A441">CHART &#183; THE TESTING VOYAGE</text>
+<text x="30" y="58" font-family="Georgia,serif" font-style="italic" font-size="11" fill="rgba(244,235,216,.55)">nine weeks, seven stops</text>
+<g fill="rgba(232,200,140,.05)" stroke="rgba(232,200,140,.4)" stroke-width="1"><path d="M40 112C48 94 72 88 92 96C108 102 112 120 100 130C86 142 56 142 44 128C38 122 38 116 40 112Z"/><path d="M296 200C306 184 332 180 348 194C360 206 352 226 334 230C316 234 294 218 296 200Z"/></g>
+<g font-family="Georgia,serif" font-style="italic" font-size="9" fill="rgba(232,200,140,.4)">${snd.map(a=>`<text x="${a[0]}" y="${a[1]}">${a[2]}</text>`).join('')}</g>
+<g transform="translate(338 372)" fill="none" stroke="rgba(232,200,140,.6)" stroke-width="1"><circle r="28"/><circle r="20" stroke-dasharray="2 3"/><path d="M0-34V34M-34 0H34M-17-17L17 17M17-17L-17 17" stroke-width=".8"/><path d="M0-30L4 0L0 30L-4 0Z" fill="rgba(217,164,65,.5)" stroke="none"/><text y="-39" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="700" fill="rgba(232,200,140,.7)" stroke="none">N</text></g>
+<path d="${D}" fill="none" stroke="#D9A441" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 7" mask="url(#rv)"/>
+${nodes}</svg></div></div></section>`},
 ()=>`<div class=ban><b>${C.group}</b><span>${C.project}</span><span>Under the supervision of ${C.supervisor}</span></div><div class=crew>${[C.leader,...C.members].sort((a,b)=>a.n.localeCompare(b.n)).map((m,i)=>card(m,m===C.leader,i)).join('')}</div>
 <div class=card><h3>Project brief</h3><ul class=pl>${C.brief.map(b=>`<li>${b}</li>`).join('')}</ul></div>`,
 ()=>ACT.map((a,i)=>`<details${i==0?' open':''}><summary>${a[0]}</summary><div>${chain(a[1])}<p>${a[2]}</p></div></details>`).join('')+
